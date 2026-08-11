@@ -1,0 +1,88 @@
+<footer class="bg-[#030305] border-t border-white/10 pt-16 pb-12 relative overflow-hidden">
+    <!-- Ambient Background Blur Glow -->
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-64 bg-gradient-to-t from-violet-900/10 via-blue-900/5 to-transparent pointer-events-none blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+            
+            <!-- Col 1: Brand & Bio -->
+            <div class="lg:col-span-2 space-y-4">
+                <a href="{% url 'core:home' %}" class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-violet-600 to-blue-500 flex items-center justify-center shadow-lg shadow-violet-600/30">
+                        <span class="text-white font-black text-xl tracking-tighter">V</span>
+                    </div>
+                    <span class="text-xl font-extrabold text-white tracking-tight">VANGUARD <span class="text-violet-400 font-light">LABS</span></span>
+                </a>
+                <p class="text-slate-400 text-sm leading-relaxed max-w-sm">
+                    {{ site_settings.company_description|default:"Vanguard Labs is an elite digital engineering studio building state-of-the-art web platforms, AI applications, LMS platforms, and custom software." }}
+                </p>
+                <div class="flex items-center space-x-3 pt-2">
+                    <a href="{{ site_settings.github_url|default:'#' }}" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white hover:bg-violet-600/30 hover:border-violet-500/50 transition-all" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="{{ site_settings.linkedin_url|default:'#' }}" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white hover:bg-blue-600/30 hover:border-blue-500/50 transition-all" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="{{ site_settings.twitter_url|default:'#' }}" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white hover:bg-sky-600/30 hover:border-sky-500/50 transition-all" aria-label="Twitter">
+                        <i class="fab fa-x-twitter"></i>
+                    </a>
+                    <a href="{{ site_settings.instagram_url|default:'#' }}" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white hover:bg-pink-600/30 hover:border-pink-500/50 transition-all" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Col 2: Navigation Links -->
+            <div>
+                <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Quick Links</h4>
+                <ul class="space-y-2 text-sm text-slate-400">
+                    <li><a href="{% url 'core:home' %}" class="hover:text-violet-400 transition-colors">Home</a></li>
+                    <li><a href="{% url 'portfolio:project_list' %}" class="hover:text-violet-400 transition-colors">Portfolio</a></li>
+                    <li><a href="{% url 'services:service_list' %}" class="hover:text-violet-400 transition-colors">Services</a></li>
+                    <li><a href="{% url 'team:team_list' %}" class="hover:text-violet-400 transition-colors">Meet the Crew</a></li>
+                    <li><a href="{% url 'core:process' %}" class="hover:text-violet-400 transition-colors">Development Process</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Services -->
+            <div>
+                <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Capabilities</h4>
+                <ul class="space-y-2 text-sm text-slate-400">
+                    <li><a href="{% url 'services:service_list' %}" class="hover:text-violet-400 transition-colors">Django Web Apps</a></li>
+                    <li><a href="{% url 'services:service_list' %}" class="hover:text-violet-400 transition-colors">AI & RAG Engines</a></li>
+                    <li><a href="{% url 'services:service_list' %}" class="hover:text-violet-400 transition-colors">LMS Platforms</a></li>
+                    <li><a href="{% url 'services:service_list' %}" class="hover:text-violet-400 transition-colors">CBT Security Engines</a></li>
+                    <li><a href="{% url 'services:service_list' %}" class="hover:text-violet-400 transition-colors">UI/UX Design Systems</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 4: Newsletter -->
+            <div>
+                <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Stay Ahead</h4>
+                <p class="text-xs text-slate-400 mb-4 leading-relaxed">
+                    Subscribe for engineering insights, Django performance updates, and AI release notes.
+                </p>
+                <form action="{% url 'core:subscribe' %}" method="POST" class="space-y-2">
+                    {% csrf_token %}
+                    <div class="relative">
+                        <input type="email" name="email" required placeholder="Enter work email..." class="w-full bg-white/5 border border-white/10 rounded-xl py-2.5 px-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-violet-500">
+                    </div>
+                    <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold shadow-lg shadow-violet-600/30 transition-all">
+                        Subscribe
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500 space-y-4 md:space-y-0">
+            <div>
+                &copy; {{ current_year }} Vanguard Labs. All rights reserved. Engineered with Django 5.x & WhiteNoise.
+            </div>
+            <div class="flex items-center space-x-6">
+                <a href="{% url 'core:robots_txt' %}" class="hover:text-slate-400">robots.txt</a>
+                <a href="{% url 'core:sitemap_xml' %}" class="hover:text-slate-400">sitemap.xml</a>
+                <a href="/admin/" class="hover:text-slate-400">System Admin</a>
+            </div>
+        </div>
+    </div>
+</footer>

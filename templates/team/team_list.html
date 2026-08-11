@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Meet the Crew – Vanguard Labs Engineering Team{% endblock %}
+
+{% block content %}
+<section class="pt-32 pb-20 bg-[#07070d] relative border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-violet-400 mb-3">
+            <span>///</span> <span>Agency Talent</span>
+        </div>
+        <h1 class="text-4xl sm:text-6xl font-black text-white tracking-tight leading-tight mb-4">
+            Our Engineering Crew
+        </h1>
+        <p class="text-slate-400 text-base max-w-2xl mx-auto font-light">
+            Architects, researchers, systems engineers, and digital product designers.
+        </p>
+    </div>
+</section>
+
+<section class="py-20 bg-[#050508]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for member in team_members %}
+                <div class="glass-card rounded-3xl p-8 text-center group hover:border-violet-500/50 transition-all reveal">
+                    <div class="w-32 h-32 mx-auto rounded-full overflow-hidden mb-6 p-1 bg-gradient-to-tr from-violet-500 via-indigo-500 to-blue-500 shadow-2xl">
+                        {% if member.photo %}
+                            <img src="{{ member.photo.url }}" alt="{{ member.name }}" loading="lazy" class="w-full h-full object-cover rounded-full">
+                        {% else %}
+                            <div class="w-full h-full bg-slate-800 rounded-full flex items-center justify-center text-white font-bold text-3xl font-mono">
+                                {{ member.name|slice:":1" }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold text-white group-hover:text-violet-300 transition-colors mb-1">{{ member.name }}</h3>
+                    <div class="text-xs text-violet-400 font-mono mb-4">{{ member.role }}</div>
+                    
+                    <p class="text-xs text-slate-400 leading-relaxed mb-6 font-light">{{ member.bio }}</p>
+
+                    <div class="text-left bg-white/5 p-4 rounded-2xl border border-white/5 mb-6">
+                        <div class="text-[10px] uppercase font-mono tracking-wider text-slate-400 mb-2">Mastered Skills</div>
+                        <div class="flex flex-wrap gap-1.5">
+                            {% for skill in member.get_skills_list %}
+                                <span class="px-2 py-0.5 rounded text-[10px] bg-violet-950/60 border border-violet-500/30 text-violet-300 font-mono">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-center space-x-4">
+                        {% if member.github_url %}
+                            <a href="{{ member.github_url }}" target="_blank" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white hover:bg-violet-600 transition-all"><i class="fab fa-github"></i></a>
+                        {% endif %}
+                        {% if member.linkedin_url %}
+                            <a href="{{ member.linkedin_url }}" target="_blank" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 hover:text-blue-400 hover:bg-blue-600/20 transition-all"><i class="fab fa-linkedin-in"></i></a>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

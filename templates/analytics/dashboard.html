@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Enterprise Analytics – Vanguard Labs{% endblock %}
+
+{% block content %}
+<section class="pt-28 pb-20 bg-[#050508] min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 pb-6 border-b border-white/10 gap-4">
+            <div>
+                <div class="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-violet-400 mb-1">
+                    <span>///</span> <span>Business Intelligence</span>
+                </div>
+                <h1 class="text-3xl font-black text-white tracking-tight">
+                    Enterprise Analytics Dashboard
+                </h1>
+            </div>
+        </div>
+
+        <!-- Metric Summary Cards -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+            <div class="glass-card p-6 rounded-2xl border-l-4 border-l-violet-500">
+                <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-1">Total Projects</div>
+                <div class="text-3xl font-black text-white">{{ total_projects }}</div>
+            </div>
+            <div class="glass-card p-6 rounded-2xl border-l-4 border-l-blue-500">
+                <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-1">Total Inquiries</div>
+                <div class="text-3xl font-black text-blue-400">{{ total_inquiries }}</div>
+            </div>
+            <div class="glass-card p-6 rounded-2xl border-l-4 border-l-emerald-500">
+                <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-1">Active Proposals</div>
+                <div class="text-3xl font-black text-emerald-400">{{ total_proposals }}</div>
+            </div>
+            <div class="glass-card p-6 rounded-2xl border-l-4 border-l-amber-500">
+                <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-1">Publication Reads</div>
+                <div class="text-3xl font-black text-amber-400">{{ total_views }}</div>
+            </div>
+        </div>
+
+        <!-- Chart.js Visualizations -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-10">
+            
+            <!-- Revenue & Pipeline Line Chart -->
+            <div class="lg:col-span-8 glass-card p-6 rounded-3xl border border-white/10">
+                <h3 class="text-base font-bold text-white mb-6">Monthly Revenue & Pipeline Growth ($)</h3>
+                <div class="h-72">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Project Category Doughnut Chart -->
+            <div class="lg:col-span-4 glass-card p-6 rounded-3xl border border-white/10">
+                <h3 class="text-base font-bold text-white mb-6">Project Distribution</h3>
+                <div class="h-72 flex items-center justify-center">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Tech Stack Utilization Bar Chart -->
+        <div class="glass-card p-6 rounded-3xl border border-white/10">
+            <h3 class="text-base font-bold text-white mb-6">Technology Stack Deployment Frequency</h3>
+            <div class="h-64">
+                <canvas id="techChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    Chart.defaults.color = '#94a3b8';
+    Chart.defaults.font.family = 'Inter';
+
+    // 1. Revenue Chart
+    const revCtx = document.getElementById('revenueChart').getContext('2d');
+    new Chart(revCtx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
+            datasets: [{
+                label: 'Revenue ($)',
+                data: [45000, 68000, 85000, 110000, 145000, 190000, 240000, 310000],
+                borderColor: '#8b5cf6',
+                backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } }
+        }
+    });
+
+    // 2. Category Doughnut Chart
+    const catCtx = document.getElementById('categoryChart').getContext('2d');
+    new Chart(catCtx, {
+        type: 'doughnut',
+        data: {
+            labels: {{ cat_labels|safe }},
+            datasets: [{
+                data: {{ cat_counts|safe }},
+                backgroundColor: ['#8b5cf6', '#3b82f6', '#10b981', '#f59e0b', '#ec4899', '#06b6d4']
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom' } }
+        }
+    });
+
+    // 3. Tech Utilization Chart
+    const techCtx = document.getElementById('techChart').getContext('2d');
+    new Chart(techCtx, {
+        type: 'bar',
+        data: {
+            labels: {{ tech_labels|safe }},
+            datasets: [{
+                label: 'Projects Built',
+                data: {{ tech_counts|safe }},
+                backgroundColor: 'rgba(59, 130, 246, 0.6)',
+                borderColor: '#3b82f6',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } }
+        }
+    });
+});
+</script>
+{% endblock %}

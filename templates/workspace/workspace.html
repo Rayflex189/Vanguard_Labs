@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Employee Workspace – Vanguard Labs{% endblock %}
+
+{% block content %}
+<section class="pt-28 pb-20 bg-[#050508] min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="glass-card p-8 rounded-3xl mb-10 border border-violet-500/30 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="flex items-center space-x-4">
+                <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-violet-600 to-indigo-500 flex items-center justify-center text-white font-black text-2xl font-mono shadow-xl">
+                    {{ employee_user.username|slice:":1"|upper }}
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold text-white">Employee Workspace</h1>
+                    <p class="text-xs text-violet-400 font-mono">{{ employee_user.email }} • Role: {{ employee_user.get_role_display }}</p>
+                </div>
+            </div>
+            
+            <a href="{% url 'project_management:kanban' %}" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold shadow-lg shadow-violet-600/30 transition-all">
+                Open Kanban Board
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-8 glass-card p-8 rounded-3xl border border-white/10">
+                <h3 class="text-lg font-bold text-white mb-6">Assigned Tasks</h3>
+                <div class="space-y-4">
+                    {% for task in assigned_tasks %}
+                        <div class="p-4 rounded-2xl bg-white/5 border border-white/5 flex items-center justify-between">
+                            <div>
+                                <div class="text-xs text-violet-400 font-mono">{{ task.project.title }}</div>
+                                <h4 class="text-sm font-bold text-white">{{ task.title }}</h4>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-[10px] font-mono uppercase bg-violet-950 text-violet-300 border border-violet-500/30">
+                                {{ task.get_status_display }}
+                            </span>
+                        </div>
+                    {% empty %}
+                        <div class="text-center py-8 text-slate-500 text-sm">No active tasks assigned.</div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="lg:col-span-4 space-y-6">
+                <div class="glass-card p-6 rounded-3xl border border-white/10">
+                    <h3 class="text-base font-bold text-white mb-4">Availability Status</h3>
+                    <div class="flex items-center space-x-2 text-xs text-emerald-400 font-mono">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                        <span>Active & Available for Sprints</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

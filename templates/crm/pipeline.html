@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block title %}Sales Pipeline CRM – Vanguard Labs{% endblock %}
+
+{% block content %}
+<section class="pt-28 pb-20 bg-[#050508] min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 pb-6 border-b border-white/10 gap-4">
+            <div>
+                <div class="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-violet-400 mb-1">
+                    <span>///</span> <span>Sales Operations</span>
+                </div>
+                <h1 class="text-3xl font-black text-white tracking-tight">
+                    CRM Sales Pipeline
+                </h1>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <div class="text-right font-mono">
+                    <div class="text-[10px] text-slate-400 uppercase">Pipeline Value</div>
+                    <div class="text-xl font-bold text-emerald-400">${{ pipeline_total|floatformat:2 }}</div>
+                </div>
+                <a href="/admin/crm/lead/add/" target="_blank" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold shadow-lg shadow-violet-600/30 transition-all">
+                    + Add New Lead
+                </a>
+            </div>
+        </div>
+
+        <!-- CRM Stages Columns -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+            
+            <!-- Stage 1: New Leads -->
+            <div class="glass-card p-4 rounded-2xl border border-white/10">
+                <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+                    <h3 class="text-xs font-bold text-white uppercase tracking-wider">New Leads</h3>
+                    <span class="text-xs px-2 py-0.5 rounded bg-white/5 text-slate-400 font-mono">{{ new_leads|length }}</span>
+                </div>
+                <div class="space-y-3">
+                    {% for lead in new_leads %}
+                        <div class="glass-panel p-4 rounded-xl border border-white/5">
+                            <div class="text-xs font-bold text-white mb-1">{{ lead.name }}</div>
+                            <div class="text-[10px] text-slate-400 font-mono mb-2">{{ lead.company_name|default:lead.email }}</div>
+                            <div class="text-xs font-mono text-emerald-400 font-bold">${{ lead.estimated_value|floatformat:0 }}</div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Stage 2: Qualified -->
+            <div class="glass-card p-4 rounded-2xl border border-white/10">
+                <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+                    <h3 class="text-xs font-bold text-blue-400 uppercase tracking-wider">Qualified</h3>
+                    <span class="text-xs px-2 py-0.5 rounded bg-blue-950 text-blue-300 font-mono">{{ qualified|length }}</span>
+                </div>
+                <div class="space-y-3">
+                    {% for lead in qualified %}
+                        <div class="glass-panel p-4 rounded-xl border border-blue-500/30">
+                            <div class="text-xs font-bold text-white mb-1">{{ lead.name }}</div>
+                            <div class="text-[10px] text-slate-400 font-mono mb-2">{{ lead.company_name|default:lead.email }}</div>
+                            <div class="text-xs font-mono text-emerald-400 font-bold">${{ lead.estimated_value|floatformat:0 }}</div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Stage 3: Proposal Sent -->
+            <div class="glass-card p-4 rounded-2xl border border-white/10">
+                <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+                    <h3 class="text-xs font-bold text-violet-400 uppercase tracking-wider">Proposal Sent</h3>
+                    <span class="text-xs px-2 py-0.5 rounded bg-violet-950 text-violet-300 font-mono">{{ proposal_sent|length }}</span>
+                </div>
+                <div class="space-y-3">
+                    {% for lead in proposal_sent %}
+                        <div class="glass-panel p-4 rounded-xl border border-violet-500/30">
+                            <div class="text-xs font-bold text-white mb-1">{{ lead.name }}</div>
+                            <div class="text-[10px] text-slate-400 font-mono mb-2">{{ lead.company_name|default:lead.email }}</div>
+                            <div class="text-xs font-mono text-emerald-400 font-bold">${{ lead.estimated_value|floatformat:0 }}</div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Stage 4: Negotiation -->
+            <div class="glass-card p-4 rounded-2xl border border-white/10">
+                <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+                    <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wider">Negotiation</h3>
+                    <span class="text-xs px-2 py-0.5 rounded bg-amber-950 text-amber-300 font-mono">{{ negotiation|length }}</span>
+                </div>
+                <div class="space-y-3">
+                    {% for lead in negotiation %}
+                        <div class="glass-panel p-4 rounded-xl border border-amber-500/30">
+                            <div class="text-xs font-bold text-white mb-1">{{ lead.name }}</div>
+                            <div class="text-[10px] text-slate-400 font-mono mb-2">{{ lead.company_name|default:lead.email }}</div>
+                            <div class="text-xs font-mono text-emerald-400 font-bold">${{ lead.estimated_value|floatformat:0 }}</div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Stage 5: Won -->
+            <div class="glass-card p-4 rounded-2xl border border-white/10">
+                <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+                    <h3 class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Closed Won</h3>
+                    <span class="text-xs px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 font-mono">{{ won|length }}</span>
+                </div>
+                <div class="space-y-3">
+                    {% for lead in won %}
+                        <div class="glass-panel p-4 rounded-xl border border-emerald-500/30">
+                            <div class="text-xs font-bold text-white mb-1">{{ lead.name }}</div>
+                            <div class="text-[10px] text-slate-400 font-mono mb-2">{{ lead.company_name|default:lead.email }}</div>
+                            <div class="text-xs font-mono text-emerald-400 font-bold">${{ lead.estimated_value|floatformat:0 }}</div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}

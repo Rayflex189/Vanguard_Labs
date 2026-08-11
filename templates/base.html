@@ -1,0 +1,95 @@
+{% load static custom_filters %}
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ site_settings.site_title|default:"Vanguard Labs" }} – {{ site_settings.tagline }}{% endblock %}</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="{% block meta_description %}{{ site_settings.company_description|default:'Vanguard Labs is an elite digital engineering studio building state-of-the-art web platforms, AI applications, LMS platforms, and custom software.' }}{% endblock %}">
+    <meta name="keywords" content="Vanguard Labs, Django, Full Stack Agency, Web Development, AI Integration, LMS Platform, CBT Systems, UI UX Design">
+    <meta name="author" content="Vanguard Labs">
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="{% block og_title %}{{ site_settings.site_title|default:'Vanguard Labs' }} – {{ site_settings.tagline }}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}{{ site_settings.company_description }}{% endblock %}">
+    <meta property="og:image" content="{% block og_image %}{% static 'images/og-banner.jpg' %}{% endblock %}">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta property="og:type" content="website">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              dark: '#050508',
+              surface: '#0f172a',
+              brandViolet: '#8b5cf6',
+              brandBlue: '#3b82f6',
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-dark text-slate-100 antialiased min-h-screen flex flex-col selection:bg-violet-500 selection:text-white">
+
+    <!-- Preloader -->
+    {% include 'partials/_preloader.html' %}
+
+    <!-- Custom Trailing Cursor (Desktop) -->
+    {% include 'partials/_cursor.html' %}
+
+    <!-- Top Scroll Progress Bar -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-500 via-violet-500 to-indigo-500 z-50 transition-all duration-150" style="width: 0%;"></div>
+
+    <!-- Navigation Header -->
+    {% include 'partials/_navbar.html' %}
+
+    <!-- Dynamic Toast Alert Notification Container -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 max-w-sm w-full pointer-events-none">
+        {% if messages %}
+            {% for message in messages %}
+                <script>
+                    document.addEventListener('DOMContentLoaded', () => {
+                        window.showToast("{{ message|escapejs }}", "{% if message.tags == 'error' %}error{% else %}success{% endif %}");
+                    });
+                </script>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <!-- Main Page Content -->
+    <main class="flex-grow">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Floating Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 z-40 p-3.5 rounded-full bg-violet-600/80 hover:bg-violet-500 text-white backdrop-blur-md border border-violet-400/30 shadow-2xl transition-all duration-300 opacity-0 pointer-events-none hover:scale-110 active:scale-95" aria-label="Back to Top">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+    </button>
+
+    <!-- Footer -->
+    {% include 'partials/_footer.html' %}
+
+    <!-- Core JavaScript Modules -->
+    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/reveal.js' %}"></script>
+    <script src="{% static 'js/counters.js' %}"></script>
+    <script src="{% static 'js/search_filter.js' %}"></script>
+    <script src="{% static 'js/form_validation.js' %}"></script>
+    <script src="{% static 'js/accordion.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

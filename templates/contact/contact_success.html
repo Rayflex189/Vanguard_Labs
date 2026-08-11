@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Inquiry Received – Vanguard Labs{% endblock %}
+
+{% block content %}
+<section class="min-h-[70vh] flex items-center justify-center py-24 bg-[#050508]">
+    <div class="max-w-xl mx-auto px-4 text-center">
+        <div class="glass-card p-12 rounded-3xl border border-emerald-500/30">
+            <div class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto text-3xl mb-6">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h1 class="text-3xl font-black text-white mb-4">Inquiry Successfully Transmitted</h1>
+            <p class="text-slate-300 text-sm leading-relaxed mb-8">
+                Thank you for reaching out to Vanguard Labs. Our senior technical leads are reviewing your project parameters and will respond with an architectural proposal within 24 hours.
+            </p>
+            <a href="{% url 'core:home' %}" class="inline-flex items-center space-x-2 px-8 py-3.5 rounded-full bg-violet-600 hover:bg-violet-500 text-white font-semibold text-xs shadow-lg shadow-violet-600/30 transition-all">
+                <span>Return to Homepage</span>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

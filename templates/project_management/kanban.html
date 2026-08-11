@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Kanban Board – Vanguard Project Operations{% endblock %}
+
+{% block content %}
+<section class="pt-28 pb-20 bg-[#050508] min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 pb-6 border-b border-white/10 gap-4">
+            <div>
+                <div class="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-violet-400 mb-1">
+                    <span>///</span> <span>Project Operations</span>
+                </div>
+                <h1 class="text-3xl font-black text-white tracking-tight">
+                    Agile Sprint Kanban Board
+                </h1>
+            </div>
+            
+            <a href="/admin/project_management/task/add/" target="_blank" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold shadow-lg shadow-violet-600/30 transition-all">
+                + Create New Task
+            </a>
+        </div>
+
+        <!-- Kanban Columns Container -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            
+            <!-- Column 1: To Do -->
+            <div class="kanban-column glass-card p-4 rounded-2xl border border-white/10 flex flex-col transition-all min-h-[500px]" data-status="todo">
+                <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+                    <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center space-x-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+                        <span>To Do</span>
+                    </h3>
+                    <span class="text-xs px-2 py-0.5 rounded-full bg-white/5 text-slate-400 font-mono font-bold">{{ todo_tasks|length }}</span>
+                </div>
+
+                <div class="kanban-tasks-container space-y-3 flex-grow">
+                    {% for task in todo_tasks %}
+                        <div class="kanban-card glass-panel p-4 rounded-xl border border-white/5 cursor-grab active:cursor-grabbing hover:border-violet-500/40 transition-all" draggable="true" data-task-id="{{ task.id }}">
+                            <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-2">
+                                <span class="text-violet-400 font-bold">{{ task.project.title }}</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 uppercase">{{ task.priority }}</span>
+                            </div>
+                            <h4 class="text-xs font-bold text-white mb-2">{{ task.title }}</h4>
+                            <div class="flex items-center justify-between text-[10px] text-slate-500 font-mono">
+                                <span>Est: {{ task.estimated_hours }}h</span>
+                                {% if task.assigned_to %}<span>Assigned: {{ task.assigned_to.username }}</span>{% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Column 2: In Progress -->
+            <div class="kanban-column glass-card p-4 rounded-2xl border border-white/10 flex flex-col transition-all min-h-[500px]" data-status="in_progress">
+                <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+                    <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center space-x-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-blue-400"></span>
+                        <span>In Progress</span>
+                    </h3>
+                    <span class="text-xs px-2 py-0.5 rounded-full bg-blue-950 text-blue-300 font-mono font-bold">{{ in_progress_tasks|length }}</span>
+                </div>
+
+                <div class="kanban-tasks-container space-y-3 flex-grow">
+                    {% for task in in_progress_tasks %}
+                        <div class="kanban-card glass-panel p-4 rounded-xl border border-blue-500/30 cursor-grab active:cursor-grabbing hover:border-blue-500/60 transition-all" draggable="true" data-task-id="{{ task.id }}">
+                            <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-2">
+                                <span class="text-blue-400 font-bold">{{ task.project.title }}</span>
+                                <span class="px-2 py-0.5 rounded bg-blue-950 text-blue-300 uppercase">{{ task.priority }}</span>
+                            </div>
+                            <h4 class="text-xs font-bold text-white mb-2">{{ task.title }}</h4>
+                            <div class="flex items-center justify-between text-[10px] text-slate-500 font-mono">
+                                <span>Logged: {{ task.logged_hours }}h</span>
+                                {% if task.assigned_to %}<span>Assigned: {{ task.assigned_to.username }}</span>{% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Column 3: In Review -->
+            <div class="kanban-column glass-card p-4 rounded-2xl border border-white/10 flex flex-col transition-all min-h-[500px]" data-status="in_review">
+                <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+                    <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center space-x-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                        <span>In Review</span>
+                    </h3>
+                    <span class="text-xs px-2 py-0.5 rounded-full bg-amber-950 text-amber-300 font-mono font-bold">{{ in_review_tasks|length }}</span>
+                </div>
+
+                <div class="kanban-tasks-container space-y-3 flex-grow">
+                    {% for task in in_review_tasks %}
+                        <div class="kanban-card glass-panel p-4 rounded-xl border border-amber-500/30 cursor-grab active:cursor-grabbing hover:border-amber-500/60 transition-all" draggable="true" data-task-id="{{ task.id }}">
+                            <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-2">
+                                <span class="text-amber-400 font-bold">{{ task.project.title }}</span>
+                                <span class="px-2 py-0.5 rounded bg-amber-950 text-amber-300 uppercase">{{ task.priority }}</span>
+                            </div>
+                            <h4 class="text-xs font-bold text-white mb-2">{{ task.title }}</h4>
+                            <div class="flex items-center justify-between text-[10px] text-slate-500 font-mono">
+                                <span>Awaiting Approval</span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Column 4: Completed -->
+            <div class="kanban-column glass-card p-4 rounded-2xl border border-white/10 flex flex-col transition-all min-h-[500px]" data-status="completed">
+                <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+                    <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center space-x-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                        <span>Completed</span>
+                    </h3>
+                    <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 font-mono font-bold">{{ completed_tasks|length }}</span>
+                </div>
+
+                <div class="kanban-tasks-container space-y-3 flex-grow">
+                    {% for task in completed_tasks %}
+                        <div class="kanban-card glass-panel p-4 rounded-xl border border-emerald-500/30 cursor-grab active:cursor-grabbing hover:border-emerald-500/60 transition-all opacity-80" draggable="true" data-task-id="{{ task.id }}">
+                            <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-2">
+                                <span class="text-emerald-400 font-bold">{{ task.project.title }}</span>
+                                <span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 uppercase">Done</span>
+                            </div>
+                            <h4 class="text-xs font-bold text-white mb-2 line-through">{{ task.title }}</h4>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/kanban.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% load static custom_filters %}
+
+{% block title %}{{ proposal.title }} – Enterprise Proposal | Vanguard Labs{% endblock %}
+
+{% block content %}
+<section class="pt-32 pb-20 bg-[#050508]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Print / Export Action Bar -->
+        <div class="flex items-center justify-between mb-8 pb-4 border-b border-white/10 print:hidden">
+            <a href="{% url 'proposals:proposal_list' %}" class="inline-flex items-center space-x-2 text-xs font-mono text-violet-400 hover:text-white transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                <span>Back to Proposals</span>
+            </a>
+
+            <div class="flex items-center space-x-3">
+                <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold shadow-lg shadow-violet-600/30 transition-all flex items-center space-x-2">
+                    <i class="fas fa-print"></i>
+                    <span>Print / Save as PDF</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Printable Document Body -->
+        <div id="printable-proposal" class="glass-card p-8 sm:p-16 rounded-3xl border border-white/10 shadow-2xl space-y-12 bg-[#07070d]">
+            
+            <!-- Cover Page Header -->
+            <div class="border-b border-white/10 pb-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div>
+                    <div class="flex items-center space-x-3 mb-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-violet-600 to-blue-500 flex items-center justify-center text-white font-black text-xl font-mono shadow-lg">V</div>
+                        <span class="text-xl font-extrabold text-white">VANGUARD <span class="text-violet-400 font-light">LABS</span></span>
+                    </div>
+                    <div class="text-xs text-slate-400 font-mono">Document Ref: PROPOSAL-{{ proposal.id|stringformat:".8s"|upper }}</div>
+                </div>
+                <div class="md:text-right">
+                    <div class="text-xs font-mono text-violet-400 uppercase tracking-widest">Prepared For</div>
+                    <div class="text-lg font-bold text-white">{{ proposal.client_name }}</div>
+                    <div class="text-xs text-slate-400 font-mono">{{ proposal.company }} • {{ proposal.client_email }}</div>
+                </div>
+            </div>
+
+            <!-- Title & Overview -->
+            <div>
+                <span class="px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-violet-950 text-violet-300 border border-violet-500/30">
+                    Status: {{ proposal.get_status_display }} (v{{ proposal.version }}.0)
+                </span>
+                <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight mt-4 mb-4">
+                    {{ proposal.title }}
+                </h1>
+                <p class="text-slate-300 text-sm leading-relaxed font-light">{{ proposal.cover_headline }}</p>
+            </div>
+
+            <!-- Company Introduction -->
+            <div class="space-y-3">
+                <h3 class="text-base font-bold text-white uppercase tracking-wider font-mono text-violet-400">01. Company Introduction</h3>
+                <p class="text-slate-300 text-sm leading-relaxed font-light">{{ proposal.company_intro }}</p>
+            </div>
+
+            <!-- Scope of Work -->
+            <div class="space-y-3">
+                <h3 class="text-base font-bold text-white uppercase tracking-wider font-mono text-violet-400">02. Scope of Work & System Architecture</h3>
+                <div class="glass-panel p-6 rounded-2xl border border-white/5 text-slate-200 text-sm leading-relaxed font-light whitespace-pre-line">
+                    {{ proposal.scope_of_work }}
+                </div>
+            </div>
+
+            <!-- Deliverables & Tech Stack -->
+            <div class="space-y-4">
+                <h3 class="text-base font-bold text-white uppercase tracking-wider font-mono text-violet-400">03. Project Deliverables</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {% for deliv in proposal.get_deliverables_list %}
+                        <div class="glass-panel p-4 rounded-xl flex items-center space-x-3 text-xs text-slate-200">
+                            <svg class="w-4 h-4 text-violet-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            <span>{{ deliv }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Commercial Terms & Pricing Table -->
+            <div class="space-y-4">
+                <h3 class="text-base font-bold text-white uppercase tracking-wider font-mono text-violet-400">04. Investment & Schedule</h3>
+                <div class="glass-panel p-6 rounded-2xl border border-white/10 flex items-center justify-between">
+                    <div>
+                        <div class="text-xs text-slate-400 font-mono">Estimated Sprint Duration</div>
+                        <div class="text-lg font-bold text-white">{{ proposal.timeline_weeks }} Weeks</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-xs text-slate-400 font-mono">Total Fixed Investment</div>
+                        <div class="text-3xl font-black text-violet-400 font-mono">${{ proposal.total_cost|floatformat:2 }}</div>
+                    </div>
+                </div>
+
+                <div class="text-xs text-slate-400 leading-relaxed font-light bg-white/5 p-4 rounded-xl">
+                    <span class="font-bold text-white">Payment Terms:</span> {{ proposal.payment_terms }}
+                </div>
+            </div>
+
+            <!-- Terms and Conditions -->
+            <div class="space-y-3 pt-4 border-t border-white/10">
+                <h3 class="text-xs font-bold text-white uppercase tracking-wider font-mono text-slate-400">05. Terms & Intellectual Property</h3>
+                <p class="text-xs text-slate-400 leading-relaxed font-light">{{ proposal.terms_and_conditions }}</p>
+            </div>
+
+            <!-- Signatures -->
+            <div class="grid grid-cols-2 gap-8 pt-8 border-t border-white/10 text-xs">
+                <div>
+                    <div class="text-slate-400 font-mono mb-6">Prepared by Vanguard Labs</div>
+                    <div class="border-b border-white/30 pb-2 text-slate-200 font-bold">Dr. Isaiah Vance</div>
+                    <div class="text-[10px] text-slate-500 mt-1">Founder & Chief Architect</div>
+                </div>
+                <div>
+                    <div class="text-slate-400 font-mono mb-6">Accepted & Approved by Client</div>
+                    <div class="border-b border-white/30 pb-2 text-slate-500 italic">Signature / Digital Confirmation</div>
+                    <div class="text-[10px] text-slate-500 mt-1">{{ proposal.client_name }} ({{ proposal.company }})</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}

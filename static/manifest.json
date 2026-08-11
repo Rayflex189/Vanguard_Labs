@@ -1,0 +1,16 @@
+{
+  "short_name": "Vanguard",
+  "name": "Vanguard Labs Engineering Platform",
+  "icons": [
+    {
+      "src": "/static/images/logo.svg",
+      "type": "image/svg+xml",
+      "sizes": "512x512 192x192 96x96 48x48"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#050508",
+  "theme_color": "#8b5cf6",
+  "display": "standalone",
+  "orientation": "portrait"
+}

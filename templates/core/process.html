@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Process & Methodology – Vanguard Labs{% endblock %}
+
+{% block content %}
+<section class="pt-32 pb-20 bg-[#07070d] relative border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-blue-400 mb-3">
+            <span>///</span> <span>Engineering Protocol</span>
+        </div>
+        <h1 class="text-4xl sm:text-6xl font-black text-white tracking-tight leading-tight mb-4">
+            The Vanguard Methodology
+        </h1>
+        <p class="text-slate-400 text-base max-w-2xl mx-auto font-light">
+            8 systematic phases designed to eliminate technical debt and ensure zero-downtime production deployments.
+        </p>
+    </div>
+</section>
+
+<section class="py-20 bg-[#050508]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="space-y-8">
+            
+            <div class="glass-card p-8 rounded-3xl border-l-4 border-l-violet-500 reveal">
+                <div class="flex items-center space-x-3 text-xs font-mono text-violet-400 mb-2">
+                    <span class="px-2.5 py-1 rounded bg-violet-950/80 border border-violet-500/30">PHASE 01</span>
+                    <span>DISCOVERY & REQ SCOPING</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Deep Discovery & Stakeholder Audits</h3>
+                <p class="text-slate-300 text-sm leading-relaxed font-light">We conduct technical workshops to document system requirements, user personas, API integrations, and database schemas.</p>
+            </div>
+
+            <div class="glass-card p-8 rounded-3xl border-l-4 border-l-indigo-500 reveal">
+                <div class="flex items-center space-x-3 text-xs font-mono text-indigo-400 mb-2">
+                    <span class="px-2.5 py-1 rounded bg-indigo-950/80 border border-indigo-500/30">PHASE 02</span>
+                    <span>SYSTEM ARCHITECTURE</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Database & API Blueprinting</h3>
+                <p class="text-slate-300 text-sm leading-relaxed font-light">Architecting Django ORM models, PostgreSQL indexing strategies, Redis caching layer, and OpenAPI endpoints.</p>
+            </div>
+
+            <div class="glass-card p-8 rounded-3xl border-l-4 border-l-blue-500 reveal">
+                <div class="flex items-center space-x-3 text-xs font-mono text-blue-400 mb-2">
+                    <span class="px-2.5 py-1 rounded bg-blue-950/80 border border-blue-500/30">PHASE 03</span>
+                    <span>UI/UX DESIGN</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Dark Glassmorphic Design System</h3>
+                <p class="text-slate-300 text-sm leading-relaxed font-light">Creating responsive Figma design systems with custom glowing gradients, accessible contrast ratios, and micro-interactions.</p>
+            </div>
+
+            <div class="glass-card p-8 rounded-3xl border-l-4 border-l-cyan-500 reveal">
+                <div class="flex items-center space-x-3 text-xs font-mono text-cyan-400 mb-2">
+                    <span class="px-2.5 py-1 rounded bg-cyan-950/80 border border-cyan-500/30">PHASE 04</span>
+                    <span>INTERACTIVE PROTOTYPING</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Vanilla JS Frontend Modules</h3>
+                <p class="text-xs text-slate-300 leading-relaxed font-light">Building lightweight, zero-dependency Vanilla JavaScript components for instant search, filtering, particle canvases, and carousels.</p>
+            </div>
+
+            <div class="glass-card p-8 rounded-3xl border-l-4 border-l-emerald-500 reveal">
+                <div class="flex items-center space-x-3 text-xs font-mono text-emerald-400 mb-2">
+                    <span class="px-2.5 py-1 rounded bg-emerald-950/80 border border-emerald-500/30">PHASE 05</span>
+                    <span>AGILE SPRINT ENGINE</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Full-Stack Django Engineering</h3>
+                <p class="text-slate-300 text-sm leading-relaxed font-light">2-week development sprints with automated CI/CD checks, code reviews, and continuous client progress demos.</p>
+            </div>
+
+            <div class="glass-card p-8 rounded-3xl border-l-4 border-l-amber-500 reveal">
+                <div class="flex items-center space-x-3 text-xs font-mono text-amber-400 mb-2">
+                    <span class="px-2.5 py-1 rounded bg-amber-950/80 border border-amber-500/30">PHASE 06</span>
+                    <span>QA & PENETRATION TESTING</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Security Audit & Load Resilience</h3>
+                <p class="text-slate-300 text-sm leading-relaxed font-light">Running unit tests, CSRF/XSS audits, concurrent database stress tests, and accessibility validation.</p>
+            </div>
+
+            <div class="glass-card p-8 rounded-3xl border-l-4 border-l-rose-500 reveal">
+                <div class="flex items-center space-x-3 text-xs font-mono text-rose-400 mb-2">
+                    <span class="px-2.5 py-1 rounded bg-rose-950/80 border border-rose-500/30">PHASE 07</span>
+                    <span>DEPLOYMENT</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Gunicorn + WhiteNoise Production Rollout</h3>
+                <p class="text-slate-300 text-sm leading-relaxed font-light">Configuring WhiteNoise Brotli compression, Gunicorn WSGI workers, Nginx reverse proxies, and CDN caching.</p>
+            </div>
+
+            <div class="glass-card p-8 rounded-3xl border-l-4 border-l-purple-500 reveal">
+                <div class="flex items-center space-x-3 text-xs font-mono text-purple-400 mb-2">
+                    <span class="px-2.5 py-1 rounded bg-purple-950/80 border border-purple-500/30">PHASE 08</span>
+                    <span>SLA & SUPPORT</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Continuous Maintenance & Evolution</h3>
+                <p class="text-slate-300 text-sm leading-relaxed font-light">24/7 uptime monitoring, security patch management, automated backups, and iterative feature development.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}

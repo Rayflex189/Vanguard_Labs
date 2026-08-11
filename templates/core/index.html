@@ -1,0 +1,415 @@
+{% extends 'base.html' %}
+{% load static custom_filters %}
+
+{% block content %}
+<!-- HERO SECTION -->
+<section class="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden bg-gradient-radial">
+    <!-- Interactive Canvas Particle Background -->
+    <canvas id="particles-canvas" class="absolute inset-0 w-full h-full pointer-events-auto z-0"></canvas>
+
+    <!-- Ambient Glowing Orbs -->
+    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-violet-600/20 rounded-full blur-[128px] pointer-events-none animate-pulse-glow"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-600/15 rounded-full blur-[128px] pointer-events-none animate-pulse-glow" style="animation-delay: 2s;"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <!-- Tagline Pill -->
+        <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-violet-300 mb-8 backdrop-blur-md animate-float">
+            <span class="w-2 h-2 rounded-full bg-violet-400 animate-ping"></span>
+            <span>NEXT-GEN DIGITAL ENGINEERING AGENCY</span>
+        </div>
+
+        <!-- Main Animated Headline -->
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.1] mb-6 max-w-5xl mx-auto">
+            <span class="block text-gradient">Vanguard Labs</span>
+            <span id="typing-text" class="block text-slate-200 min-h-[1.2em] font-extrabold text-3xl sm:text-5xl lg:text-6xl text-violet-400/90 mt-2"></span>
+        </h1>
+
+        <!-- Subheading -->
+        <p class="text-lg sm:text-xl text-slate-400 max-w-3xl mx-auto mb-10 leading-relaxed font-light">
+            {{ site_settings.hero_subheading|default:"We fuse advanced software craftsmanship, generative AI models, and futuristic UI design to construct category-defining digital products." }}
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+            <a href="{% url 'portfolio:project_list' %}" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 text-white font-semibold shadow-xl shadow-violet-600/30 transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center space-x-2">
+                <span>View Featured Projects</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+            <a href="{% url 'contact:contact' %}" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold backdrop-blur-md transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center space-x-2">
+                <span>Work With Us</span>
+            </a>
+        </div>
+
+        <!-- Floating Statistics Bar -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+            {% for stat in company_stats %}
+                <div class="glass-card rounded-2xl p-6 text-center reveal">
+                    <div class="text-3xl sm:text-4xl font-black text-white mb-1 tracking-tight">
+                        <span>{{ stat.prefix }}</span><span class="stat-counter text-gradient-violet" data-target="{{ stat.value }}">0</span><span>{{ stat.suffix }}</span>
+                    </div>
+                    <div class="text-xs uppercase tracking-wider text-slate-400 font-medium">{{ stat.label }}</div>
+                </div>
+            {% empty %}
+                <div class="glass-card rounded-2xl p-6 text-center"><div class="text-3xl font-black text-violet-400">120+</div><div class="text-xs text-slate-400">Projects Done</div></div>
+                <div class="glass-card rounded-2xl p-6 text-center"><div class="text-3xl font-black text-blue-400">45+</div><div class="text-xs text-slate-400">Clients Served</div></div>
+                <div class="glass-card rounded-2xl p-6 text-center"><div class="text-3xl font-black text-purple-400">8+</div><div class="text-xs text-slate-400">Years Exp</div></div>
+                <div class="glass-card rounded-2xl p-6 text-center"><div class="text-3xl font-black text-cyan-400">25+</div><div class="text-xs text-slate-400">Tech Mastered</div></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="py-24 bg-[#07070d] relative border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <div class="lg:col-span-5 reveal">
+                <div class="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-violet-400 mb-3">
+                    <span>///</span> <span>About Vanguard Labs</span>
+                </div>
+                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight mb-6">
+                    Pioneering Digital Architecture & Creative Engineering
+                </h2>
+                <p class="text-slate-400 text-base leading-relaxed mb-6 font-light">
+                    {{ site_settings.company_description }}
+                </p>
+                <div class="space-y-4">
+                    <div class="glass-card p-4 rounded-xl flex items-start space-x-4 border-l-4 border-l-violet-500">
+                        <div class="p-2 rounded-lg bg-violet-600/20 text-violet-400 mt-1"><i class="fas fa-bullseye text-lg"></i></div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white uppercase tracking-wider">Mission Statement</h4>
+                            <p class="text-xs text-slate-400 mt-1">{{ site_settings.mission }}</p>
+                        </div>
+                    </div>
+                    <div class="glass-card p-4 rounded-xl flex items-start space-x-4 border-l-4 border-l-blue-500">
+                        <div class="p-2 rounded-lg bg-blue-600/20 text-blue-400 mt-1"><i class="fas fa-eye text-lg"></i></div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white uppercase tracking-wider">Vision Statement</h4>
+                            <p class="text-xs text-slate-400 mt-1">{{ site_settings.vision }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Animated Values Cards Grid -->
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 reveal">
+                <div class="glass-card p-8 rounded-3xl group hover:border-violet-500/50 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-violet-600/20 border border-violet-500/30 flex items-center justify-center text-violet-400 text-xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Uncompromising Code</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Built with Django 5.x, Python 3.12, strict test coverage, and modular WhiteNoise asset pipelines.</p>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl group hover:border-blue-500/50 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Futuristic Aesthetics</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Dark glassmorphism, soft ambient glows, custom canvas particle animations, and WCAG accessibility.</p>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl group hover:border-indigo-500/50 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 text-xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">AI-First Architecture</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Retrieval-Augmented Generation (RAG), vector similarity search, and automated decision workflows.</p>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl group hover:border-emerald-500/50 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-600/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Battle-Tested Security</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">CSRF protection, XSS safeguards, rate limiting, and encrypted session security built in.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="py-24 bg-[#050508] relative border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+            <div class="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-blue-400 mb-3">
+                <span>///</span> <span>Agency Capabilities</span>
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">Full-Stack Digital Solutions</h2>
+            <p class="text-slate-400 text-sm mt-4 font-light">From enterprise LMS platforms to generative AI integrations and custom Django backends.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for service in services %}
+                <div class="glass-card p-8 rounded-3xl relative group overflow-hidden reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-600/20 to-blue-600/20 border border-white/10 flex items-center justify-center text-violet-400 text-2xl mb-6 group-hover:scale-110 group-hover:border-violet-500/50 transition-all">
+                        <i class="fas fa-{{ service.icon_name|default:'code' }}"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3 group-hover:text-violet-300 transition-colors">{{ service.title }}</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-6 font-light">{{ service.short_description }}</p>
+                    
+                    <ul class="space-y-2 mb-8">
+                        {% for feature in service.get_features_list|slice:":3" %}
+                            <li class="text-xs text-slate-300 flex items-center space-x-2">
+                                <svg class="w-3.5 h-3.5 text-violet-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                <span>{{ feature }}</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+
+                    <a href="{% url 'services:service_detail' service.slug %}" class="inline-flex items-center space-x-2 text-xs font-semibold text-violet-400 hover:text-white transition-colors">
+                        <span>Learn More</span>
+                        <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- PORTFOLIO SECTION -->
+<section class="py-24 bg-[#07070d] relative border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal">
+            <div>
+                <div class="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-violet-400 mb-3">
+                    <span>///</span> <span>Selected Case Studies</span>
+                </div>
+                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">Engineered Projects</h2>
+            </div>
+
+            <!-- Search & Instant JS Filters -->
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+                <input id="portfolio-search-input" type="text" placeholder="Search projects..." class="w-full sm:w-64 bg-white/5 border border-white/10 rounded-full py-2 px-4 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-violet-500">
+            </div>
+        </div>
+
+        <!-- Filter Category Tabs -->
+        <div class="flex items-center space-x-2 overflow-x-auto pb-4 mb-10 scrollbar-none reveal">
+            <button class="portfolio-filter-btn filter-active px-5 py-2 rounded-full text-xs font-semibold text-slate-300 bg-white/5 border border-white/10 hover:text-white transition-all whitespace-nowrap" data-filter="all">
+                All Projects
+            </button>
+            {% for cat in categories %}
+                <button class="portfolio-filter-btn px-5 py-2 rounded-full text-xs font-semibold text-slate-300 bg-white/5 border border-white/10 hover:text-white transition-all whitespace-nowrap" data-filter="{{ cat.slug }}">
+                    {{ cat.name }}
+                </button>
+            {% endfor %}
+        </div>
+
+        <!-- Masonry Grid -->
+        <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for project in featured_projects %}
+                <div class="project-card glass-card rounded-3xl overflow-hidden group reveal" 
+                     data-category="{{ project.category.slug }}" 
+                     data-title="{{ project.title }}" 
+                     data-client="{{ project.client }}" 
+                     data-tech="{% for t in project.technologies.all %}{{ t.name }} {% endfor %}">
+                    
+                    <div class="relative h-60 overflow-hidden bg-slate-900">
+                        {% if project.cover_image %}
+                            <img src="{{ project.cover_image.url }}" alt="{{ project.title }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        {% else %}
+                            <div class="w-full h-full bg-gradient-to-br from-violet-900/40 via-slate-900 to-blue-900/40 flex items-center justify-center p-6 text-center">
+                                <span class="text-xl font-bold text-white/40 font-mono">{{ project.title }}</span>
+                            </div>
+                        {% endif %}
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 rounded-full text-[10px] font-mono font-semibold uppercase tracking-wider bg-violet-950/80 text-violet-300 border border-violet-500/40 backdrop-blur-md">
+                                {{ project.category.name }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="p-6">
+                        <div class="text-xs text-slate-400 font-mono mb-1">Client: <span class="text-white">{{ project.client }}</span></div>
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-violet-300 transition-colors">{{ project.title }}</h3>
+                        <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed mb-6 font-light">{{ project.short_description }}</p>
+                        
+                        <div class="flex flex-wrap gap-1.5 mb-6">
+                            {% for tech in project.technologies.all|slice:":4" %}
+                                <span class="px-2.5 py-1 rounded-md text-[10px] bg-white/5 border border-white/10 text-slate-300 font-mono">{{ tech.name }}</span>
+                            {% endfor %}
+                        </div>
+
+                        <a href="{{ project.get_absolute_url }}" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-violet-600 text-slate-200 hover:text-white text-xs font-semibold border border-white/10 flex items-center justify-center space-x-2 transition-all">
+                            <span>Read Case Study</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- MEET THE CREW SECTION -->
+<section class="py-24 bg-[#050508] relative border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+            <div class="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-violet-400 mb-3">
+                <span>///</span> <span>Engineering Leadership</span>
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">Meet the Crew</h2>
+            <p class="text-slate-400 text-sm mt-4 font-light">Senior software architects, AI researchers, and UI designers.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {% for member in team_members %}
+                <div class="glass-card rounded-3xl p-6 text-center group hover:border-violet-500/50 transition-all reveal">
+                    <div class="w-24 h-24 mx-auto rounded-full overflow-hidden mb-4 p-1 bg-gradient-to-tr from-violet-500 to-blue-500 shadow-xl">
+                        {% if member.photo %}
+                            <img src="{{ member.photo.url }}" alt="{{ member.name }}" loading="lazy" class="w-full h-full object-cover rounded-full">
+                        {% else %}
+                            <div class="w-full h-full bg-slate-800 rounded-full flex items-center justify-center text-white font-bold text-2xl font-mono">
+                                {{ member.name|slice:":1" }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <h3 class="text-lg font-bold text-white group-hover:text-violet-300 transition-colors">{{ member.name }}</h3>
+                    <div class="text-xs text-violet-400 font-mono mb-3">{{ member.role }}</div>
+                    <p class="text-xs text-slate-400 leading-relaxed line-clamp-3 mb-4 font-light">{{ member.bio }}</p>
+                    
+                    <div class="flex items-center justify-center space-x-3 pt-2">
+                        {% if member.github_url %}
+                            <a href="{{ member.github_url }}" target="_blank" class="text-slate-400 hover:text-white transition-colors"><i class="fab fa-github"></i></a>
+                        {% endif %}
+                        {% if member.linkedin_url %}
+                            <a href="{{ member.linkedin_url }}" target="_blank" class="text-slate-400 hover:text-blue-400 transition-colors"><i class="fab fa-linkedin"></i></a>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- OUR PROCESS TIMELINE SECTION -->
+<section class="py-24 bg-[#07070d] relative border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+            <div class="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-blue-400 mb-3">
+                <span>///</span> <span>Methodology</span>
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">Our Development Process</h2>
+            <p class="text-slate-400 text-sm mt-4 font-light">From initial discovery to continuous cloud deployment and support.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 reveal">
+            <div class="glass-card p-6 rounded-2xl relative border-l-4 border-l-violet-500">
+                <span class="text-3xl font-black font-mono text-violet-400/40">01</span>
+                <h3 class="text-base font-bold text-white mt-2 mb-1">Discovery & Audit</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">Understanding project goals, scoping system requirements, and auditing legacy codebases.</p>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl relative border-l-4 border-l-indigo-500">
+                <span class="text-3xl font-black font-mono text-indigo-400/40">02</span>
+                <h3 class="text-base font-bold text-white mt-2 mb-1">Architecture & Wireframes</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">Designing database schemas, API specs, and dark glassmorphic Figma prototypes.</p>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl relative border-l-4 border-l-blue-500">
+                <span class="text-3xl font-black font-mono text-blue-400/40">03</span>
+                <h3 class="text-base font-bold text-white mt-2 mb-1">Agile Sprint Engine</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">2-week Django development sprints, unit testing, and automated WhiteNoise pipeline setup.</p>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl relative border-l-4 border-l-emerald-500">
+                <span class="text-3xl font-black font-mono text-emerald-400/40">04</span>
+                <h3 class="text-base font-bold text-white mt-2 mb-1">Deployment & Support</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">Gunicorn + Nginx + Cloudflare deployment, performance monitoring, and 24/7 SLAs.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS CAROUSEL SECTION -->
+<section class="py-24 bg-[#050508] relative border-t border-white/5 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+            <div class="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-violet-400 mb-3">
+                <span>///</span> <span>Social Proof</span>
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">Client Endorsements</h2>
+        </div>
+
+        <!-- Vanilla JS Testimonials Carousel Track -->
+        <div class="relative max-w-4xl mx-auto overflow-hidden reveal">
+            <div id="testimonial-track" class="flex transition-transform duration-500 ease-out cursor-grab active:cursor-grabbing">
+                {% for test in testimonials %}
+                    <div class="w-full flex-shrink-0 px-4">
+                        <div class="glass-panel p-8 sm:p-12 rounded-3xl text-center relative border border-white/10">
+                            <!-- Star Rating -->
+                            <div class="flex items-center justify-center space-x-1 text-amber-400 mb-6">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <blockquote class="text-lg sm:text-xl text-slate-200 font-light italic leading-relaxed mb-8 max-w-2xl mx-auto">
+                                "{{ test.review }}"
+                            </blockquote>
+                            <div class="font-bold text-white text-base">{{ test.client_name }}</div>
+                            <div class="text-xs text-violet-400 font-mono mt-0.5">{{ test.client_title }} — {{ test.company }}</div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <!-- Controls -->
+            <button id="carousel-prev" class="absolute left-0 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/5 border border-white/10 text-white hover:bg-violet-600 transition-all" aria-label="Previous">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button id="carousel-next" class="absolute right-0 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/5 border border-white/10 text-white hover:bg-violet-600 transition-all" aria-label="Next">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+
+        <div id="carousel-dots" class="flex items-center justify-center space-x-2 mt-8"></div>
+    </div>
+</section>
+
+<!-- TECHNOLOGIES MARQUEE / GRID SECTION -->
+<section class="py-16 bg-[#07070d] relative border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="text-xs font-mono uppercase tracking-widest text-slate-500 mb-8">Mastered Engineering Stack</div>
+        <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-10 opacity-75 hover:opacity-100 transition-opacity">
+            <div class="flex items-center space-x-2 text-slate-300 font-mono text-sm"><i class="fab fa-python text-xl text-blue-400"></i> <span>Python</span></div>
+            <div class="flex items-center space-x-2 text-slate-300 font-mono text-sm"><i class="fas fa-server text-xl text-emerald-400"></i> <span>Django 5</span></div>
+            <div class="flex items-center space-x-2 text-slate-300 font-mono text-sm"><i class="fas fa-database text-xl text-sky-400"></i> <span>PostgreSQL</span></div>
+            <div class="flex items-center space-x-2 text-slate-300 font-mono text-sm"><i class="fab fa-docker text-xl text-blue-500"></i> <span>Docker</span></div>
+            <div class="flex items-center space-x-2 text-slate-300 font-mono text-sm"><i class="fab fa-aws text-xl text-amber-500"></i> <span>AWS</span></div>
+            <div class="flex items-center space-x-2 text-slate-300 font-mono text-sm"><i class="fab fa-github text-xl text-white"></i> <span>GitHub</span></div>
+            <div class="flex items-center space-x-2 text-slate-300 font-mono text-sm"><i class="fab fa-js text-xl text-yellow-400"></i> <span>JavaScript</span></div>
+            <div class="flex items-center space-x-2 text-slate-300 font-mono text-sm"><i class="fas fa-wind text-xl text-cyan-400"></i> <span>Tailwind</span></div>
+            <div class="flex items-center space-x-2 text-slate-300 font-mono text-sm"><i class="fas fa-bolt text-xl text-red-400"></i> <span>Redis</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ ACCORDION SECTION -->
+<section class="py-24 bg-[#050508] relative border-t border-white/5">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 reveal">
+            <div class="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-violet-400 mb-3">
+                <span>///</span> <span>Frequently Asked Questions</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight">Questions & Answers</h2>
+        </div>
+
+        <div class="space-y-4 reveal">
+            {% for faq in faqs %}
+                <div class="accordion-item glass-card rounded-2xl overflow-hidden border border-white/10">
+                    <button class="accordion-trigger w-full px-6 py-5 text-left flex items-center justify-between text-white font-semibold text-base hover:text-violet-300 transition-colors">
+                        <span>{{ faq.question }}</span>
+                        <svg class="accordion-icon w-5 h-5 text-violet-400 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content hidden px-6 pb-6 text-sm text-slate-400 leading-relaxed font-light border-t border-white/5 pt-4">
+                        {{ faq.answer }}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
