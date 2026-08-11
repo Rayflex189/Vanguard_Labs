@@ -32,9 +32,14 @@ class Command(BaseCommand):
             }
         )
         if created:
-            admin_user.set_password('admin123')
+            admin_user.set_password('password')
             admin_user.save()
-            self.stdout.write(self.style.SUCCESS('Created admin superuser (admin@vanguardlabs.io / admin123)'))
+            self.stdout.write(self.style.SUCCESS('Created admin superuser (admin@vanguardlabs.io / password)'))
+        else:
+            admin_user.set_password('password')
+            admin_user.save()
+            self.stdout.write(self.style.SUCCESS('Updated admin superuser password to "password"'))
+
 
         client_user, _ = User.objects.get_or_create(
             email='client@aetherium.com',
